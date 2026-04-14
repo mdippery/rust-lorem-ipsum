@@ -14,5 +14,5 @@ exclude = [
 
 [dependencies]
 clap = { version = "4.5.3", features = [ "derive" ] }
-rand = { version = "0.8.5", features = [ "alloc" ] }
+rand = { version = "0.9.3", features = [ "alloc" ] }
 regex = "1.10.3"
