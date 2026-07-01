@@ -1,4 +1,4 @@
-use rand::{rngs::ThreadRng, seq::SliceRandom, thread_rng, Rng};
+use rand::{rng, Rng, prelude::IndexedRandom, rngs::ThreadRng};
 use regex::Regex;
 use std::convert::From;
 use std::ffi::OsStr;
@@ -68,7 +68,7 @@ impl From<UnitCount> for usize {
     fn from(value: UnitCount) -> Self {
         match value {
             UnitCount::Num(num) => num,
-            UnitCount::Range(range) => thread_rng().gen_range(range),
+            UnitCount::Range(range) => rng().random_range(range),
         }
     }
 }
@@ -218,7 +218,7 @@ impl GeneratorPublic for LoremGenerator {
                 // Randomly add commas
                 let trailing_substring = if self
                     .rng
-                    .gen_bool(1.0 / self.config.comma_probability as f64)
+                    .random_bool(1.0 / self.config.comma_probability as f64)
                 {
                     ","
                 } else {
@@ -338,7 +338,7 @@ impl LoremGenerator {
         S: ToString,
     {
         Self {
-            rng: thread_rng(),
+            rng: rng(),
             wordlist: Self::get_wordlist(placeholder),
             first_sentence: Self::get_first_sentence(placeholder),
 
