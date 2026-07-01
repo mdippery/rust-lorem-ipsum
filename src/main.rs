@@ -31,7 +31,7 @@ struct Args {
     #[arg(short, long = "comma", default_value_t = LoremConfig::default().comma_probability)]
     comma_probability: usize,
 
-    /// Whether or not the first sentence / words should be the standard "Lorem ipsum..."
+    /// Do not require the sentence to begin with "Lorem ipsum..."
     #[arg(short = 'f', long, action = clap::ArgAction::SetFalse)]
     static_first_sentence: bool,
 }
