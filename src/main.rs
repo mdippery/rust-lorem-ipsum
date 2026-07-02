@@ -15,23 +15,25 @@ struct Args {
     /// A path to a wordlist to use other than the default
     wordlist: Option<PathBuf>,
 
-    /// Specify how many words in total / per sentence to generate
+    /// How many words in total (-t words) or per sentence (-t paragraphs or -t sentences)
+    /// to generate
     #[arg(short, long = "words", default_value_t = LoremConfig::default().words_count)]
     words_count: UnitCount,
 
-    /// Specify how many sentences into total / per paragraph to generate
+    /// How many sentences in total (-t sentences) or per paragraph (-t paragraphs)
+    /// to generate
     #[arg(short, long = "sentences", default_value_t = LoremConfig::default().sentences_count)]
     sentences_count: UnitCount,
 
-    /// Specify how many paragraphs to generate in total
+    /// How many paragraphs to generate in total
     #[arg(short, long = "paragraphs", default_value_t = LoremConfig::default().paragraphs_count)]
     paragraphs_count: UnitCount,
 
-    /// Specify about how many words to generate before placing a comma
+    /// About how many words to generate before placing a comma
     #[arg(short, long = "comma", default_value_t = LoremConfig::default().comma_probability)]
     comma_probability: usize,
 
-    /// Whether or not the first sentence / words should be the standard "Lorem ipsum..."
+    /// Do not require the sentence to begin with "Lorem ipsum..."
     #[arg(short = 'f', long, action = clap::ArgAction::SetFalse)]
     static_first_sentence: bool,
 }
